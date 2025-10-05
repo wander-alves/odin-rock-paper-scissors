@@ -1,4 +1,9 @@
-const buttons = document.querySelectorAll('.controls button');
+const rockButton = document.getElementById('rock');
+const paperButton = document.getElementById('paper');
+const scissorButton = document.getElementById('scissor');
+
+const resultDisplay = document.getElementById('result');
+
 const humanScoreDisplay = document.getElementById('human-score');
 const computerScoreDisplay = document.getElementById('computer-score');
 
@@ -62,7 +67,31 @@ function playRound(humanChoice, computerChoice){
   alert(message);
 }
 
+function disableButtons(){
+  document.querySelectorAll('.controls button').forEach(button=> {
+    button.disabled = true;
+    button.style.cursor = 'not-allowed';
+    button.style.backgroundColor = '#2c2c2c';
+  });
+}
+function enableButtons(){
+  document.querySelectorAll('.controls button').forEach(button=> {
+    button.disabled = false;
+    button.style.cursor = 'pointer';
+    button.style.backgroundColor = '#0a44b0';
+  });
+}
 
+function resetScore(){
+  disableButtons();
+  humanScore = 0;
+  computerScore = 0;
+  
+  setTimeout(()=>{
+    resultDisplay.style.visibility = 'hidden';  
+    enableButtons();
+  }, 1500)
+}
 
 function playGame(choice){
   const humanChoice = getHumanChoice(choice);
@@ -71,16 +100,30 @@ function playGame(choice){
   playRound(humanChoice, computerChoice);
   humanScoreDisplay.innerText = humanScore;
   computerScoreDisplay.innerText = computerScore;
+  const winMessage = "You win!!!";
+  const loseMessage = "You lose...";
   
   if(humanScore === 5){
-    alert("You win!!!")
+    alert(winMessage);
+    resultDisplay.style.visibility = 'visible';  
+    resultDisplay.innerText = winMessage;
+    resetScore();
   }else if(computerScore === 5){
-    alert("You lose")
+    alert(loseMessage);
+    resultDisplay.style.visibility = 'visible';  
+    resultDisplay.innerText = loseMessage;
+    resetScore();
   }
 }
 
-buttons.forEach((button)=> {
-  button.addEventListener('click', (e)=> {
-    playGame(e.target.innerText)
-  })
+rockButton.addEventListener('click', (e)=> {
+  playGame(e.target.innerText)
 })
+paperButton.addEventListener('click', (e)=> {
+  playGame(e.target.innerText)
+})
+scissorButton.addEventListener('click', (e)=> {
+  playGame(e.target.innerText)
+})
+
+console.log(paperButton)
